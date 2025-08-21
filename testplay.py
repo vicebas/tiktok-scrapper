@@ -1,4 +1,5 @@
 import asyncio
+import csv
 from urllib.parse import urlparse, unquote
 from playwright.async_api import async_playwright
 import pyktok as pyk
@@ -100,9 +101,7 @@ if __name__ == "__main__":
     # Example: collect metadata for the first trending hashtag
     if trending:
         for tag in trending:
+            csvfile = f"{tag}_videos.csv"
             data = collect_hashtag_metadata(tag, f"{tag}_videos.csv")
             print(f"Collected video data for hashtag: {tag}")
-            writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
-            writer.writeheader()
-            for row in data:
-                writer.writerow(row)
+            print(data)
